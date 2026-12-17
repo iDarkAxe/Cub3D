@@ -6,7 +6,7 @@
 /*   By: ppontet <ppontet@student.42lyon.fr>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/06/17 22:13:06 by rdesprez          #+#    #+#             */
-/*   Updated: 2026/01/17 14:57:16 by ppontet          ###   ########lyon.fr   */
+/*   Updated: 2026/12/17 23:06:54 by ppontet          ###   ########lyon.fr   */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,11 +22,9 @@ void	cub_render(t_data *data)
 {
 	t_vec2		plane;
 	t_raydata	rdata;
-	int			cols_per_thread;
 
 	plane = vec2rotate((t_vec2){0, data->player.fov * 0.5f},
 			data->player.angle);
-	cols_per_thread = data->mlx.win_size.x / RENDER_THREADS;
 	fill_thread_pool(data, plane);
 	wait_thread_pool(&data->pool);
 	rdata.plane = plane;
