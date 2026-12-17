@@ -2,6 +2,8 @@
 
 CC = cc
 CFLAGS = -Wextra -Wall -Werror -Wno-incompatible-pointer-types
+# Extra flags appended to CFLAGS, e.g. see check-build.sh
+override CFLAGS += $(EXTRA_CFLAGS)
 DEPENDANCIES = -MMD -MP
 NO_DIR = --no-print-directory
 MAKE := $(MAKE) -j $(NO_DIR)
@@ -252,7 +254,11 @@ endif
 	@rm -rfd $(P_OBJ)
 	@rm -rfd $(OBJS)
 	@rm -rfd $(DEPS)
-	@$(MAKE) -C $(P_MLX) clean HIDE=0
+	@if [ -f $(P_MLX)Makefile.gen ]; then \
+		$(MAKE) -C $(P_MLX) clean HIDE=0; \
+	else \
+		echo -e "$(Yellow)minilibx not configured yet (no Makefile.gen), skipping its clean$(Color_Off)"; \
+	fi
 # @echo -e "$(Green)Cleaned $(P_OBJ), $(OBJS), $(DEPS) and minilibx-linux$(Color_Off)" $(HIDE_STDOUT)
 
 clean-lib:
