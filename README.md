@@ -12,6 +12,7 @@ You can try the original game on this link :
 
 * [📖 Introduction](#introduction-en)
 * [⚙️ Requirements](#requirements-en)
+* [System Dependency](#dependency-en)
 * [🚀 How to start](#start-en)
 * [🚀 How to play](#play-en)
 * [📝 Bonuses](#bonus-en)
@@ -26,6 +27,15 @@ perror, strerror, exit, gettimeofday
 * All functions from `math.h` (-lm man man 3
 math)
 * All functions from MinilibX given by 42 Lyon
+
+## <a name="dependency-en">System Dependency
+
+- clang
+- make
+- libx11-dev
+- libxext-dev
+- gcc (for MLX)
+- libbsd-dev (for MLX)
 
 ### Multi-threading rendering ###
 
